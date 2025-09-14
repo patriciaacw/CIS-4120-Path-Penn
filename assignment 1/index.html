@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Path@Penn — Bundle Selection (Lo-Fi)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="phone" role="application" aria-label="Path at Penn bundle prototype">
+    <div class="notch" aria-hidden="true"></div>
+    
+    <header>
+      <div class="row">
+        <img src="assets/UniversityofPennsylvania_FullLogo_Reverse_RGB_0.jpg" 
+             alt="Penn Logo" class="logo" />
+        <div class="home" title="Home" aria-label="Home">⌂</div>
+      </div>
+    </header>
+    
+    <div class="red-banner">
+      <div class="course-code">
+        CIS 4120 <span class="course-tag">CIS Project Elective</span>
+      </div>
+      <div class="course-name">Introduction to Human-Computer Interaction</div>
+    </div>
+
+    <main>
+      <section class="card course-info">
+        <div class="section-title">Course Information</div>
+        <div class="meta">Schedule Type: Lecture · Credit: 1</div>
+        <div id="courseDesc" class="desc collapsed">
+          In this course, you will learn the essentials of human-computer interaction (HCI)...
+        </div>
+        <button id="toggleDesc" class="desc-toggle">Show More</button>
+      </section>
+
+      <section class="card" aria-labelledby="lec-title">
+        <div id="lec-title" class="section-title">Lecture</div>
+
+        <div class="opt" role="radio" aria-checked="false" tabindex="0" 
+             data-group="lecture" data-value="001">
+          <div class="radio" aria-hidden="true"><span></span></div>
+          <div>
+            <div class="title">001 · A. Head</div>
+            <div class="meta">TR 10:15–11:15</div>
+          </div>
+          <div class="badges"><span class="badge ok">Open</span></div>
+        </div>
+
+        <!-- Disabled (Full) Option -->
+        <div class="opt disabled" aria-disabled="true" data-group="lecture" data-value="002">
+          <div class="radio" aria-hidden="true"><span></span></div>
+          <div>
+            <div class="title">002 · J. Shi</div>
+            <div class="meta">TR 1:45–2:45</div>
+          </div>
+          <div class="badges"><span class="badge full">Full</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="rec-title">
+        <div id="rec-title" class="section-title">Recitation</div>
+
+        <div class="opt" role="radio" aria-checked="false" tabindex="0" 
+             data-group="recitation" data-value="201">
+          <div class="radio" aria-hidden="true"><span></span></div>
+          <div>
+            <div class="title">201 · Mon 12–1</div>
+            <div class="meta">Towne 100</div>
+          </div>
+          <div class="badges"><span class="badge ok">Open</span></div>
+        </div>
+
+        <div class="opt" role="radio" aria-checked="false" tabindex="0" 
+             data-group="recitation" data-value="202">
+          <div class="radio" aria-hidden="true"><span></span></div>
+          <div>
+            <div class="title">202 · Wed 3:15–4:15</div>
+            <div class="meta">Moore C</div>
+          </div>
+          <div class="badges"><span class="badge ok">Open</span></div>
+        </div>
+
+        <div class="opt" role="radio" aria-checked="false" tabindex="0" 
+             data-group="recitation" data-value="203">
+          <div class="radio" aria-hidden="true"><span></span></div>
+          <div>
+            <div class="title">203 · Thurs 9–10</div>
+            <div class="meta">Skir Aud</div>
+          </div>
+          <div class="badges"><span class="badge ok">Open</span></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="sticky" role="region" aria-label="actions">
+      <div class="hint">Select one lecture and one recitation to proceed</div>
+      <div class="btn-row">
+        <button id="planBtn" class="btn secondary">Add to Plan</button>
+        <button id="addBtn" class="btn" disabled>Add to Cart</button>
+      </div>
+      <button id="regBtn" class="btn register" disabled>Register</button>
+    </div>
+  </div>
+
+  <script>
+    const options = document.querySelectorAll('.opt:not(.disabled)');
+    const addBtn = document.getElementById('addBtn');
+    const regBtn = document.getElementById('regBtn');
+    const selection = { lecture:null, recitation:null };
+
+    function updateButtons(){
+      const ready = !!(selection.lecture && selection.recitation);
+      [addBtn, regBtn].forEach(btn=>{
+        btn.classList.toggle('enabled', ready);
+        btn.disabled = !ready;
+      });
+    }
+
+    function selectOpt(opt){
+      const group = opt.dataset.group;
+      document.querySelectorAll(`.opt[data-group="${group}"]:not(.disabled)`).forEach(o=>o.classList.remove('selected'));
+      opt.classList.add('selected');
+      selection[group] = opt.dataset.value;
+      updateButtons();
+    }
+
+    options.forEach(opt=>{
+      opt.addEventListener('click', ()=> selectOpt(opt));
+      opt.addEventListener('keypress', (e)=>{
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); selectOpt(opt); }
+      });
+    });
+
+    updateButtons();
+  </script>
+</body>
+</html>
